@@ -1,0 +1,508 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: #000;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* ================= PRELOAD ================= */
+.preload {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 10;
+}
+
+.smooth-content {
+    background-color: #e9eef2; /* cor do topo do filtro/gradiente */
+}
+
+
+.preload-image {
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    transform: scale(1);
+}
+
+
+.scroll-indicator {
+  position: absolute;
+  
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  text-align: center;
+  color: #141313;
+  font-size: 20px;
+  pointer-events: none;
+}
+.scroll-indicator .arrow-down {
+  font-size: 24px;
+  margin-top: 5px;
+  animation: bounce 1s infinite;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+/* ================= SEÇÃO DO SCROLL DO LOGO ================= */
+.logo-scroll-section {
+    height: 600vh;
+    /* seção gigante para o efeito */
+    position: relative;
+    background-image: url('images/bg-main.png');
+    /* substitua pelo caminho da sua imagem */
+    background-size: contain;
+    /* cobre todo o wrapper */
+    background-position: top center;
+    /* começa no topo, combinando com sua continuação do céu */
+    background-repeat: no-repeat;
+}
+
+.logo-scroll-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 20vh; /* altura da mescla */
+    background: linear-gradient(to bottom, rgba(233,238,242,1), rgba(233,238,242,0));
+    pointer-events: none;
+    z-index: 1; /* abaixo do conteúdo da sessão */
+}
+
+.logo-scroll-wrapper {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+
+
+/* Logo do efeito */
+.effect-logo {
+    width: 900px;
+    max-width: 90vw;
+    filter: blur(10px);
+    opacity: 0;
+    will-change: transform, opacity, filter;
+    position: absolute;
+    top: 80%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.reveal-text {
+    position: absolute;
+    text-align: center;
+    opacity: 0;
+    filter: blur(12px);
+    pointer-events: none;
+    max-width: 800px;
+    padding: 0 20px;
+}
+
+/* Título principal */
+.title-text {
+    font-size: 60px;
+    letter-spacing: 8px;
+    font-weight: 300;
+    color: #111;
+    top: 45%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Texto explicativo do challenge */
+.description-text {
+    font-size: 35px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #111;
+    top: 58%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    text-align: center;
+}
+
+
+
+/* ================= BG PRINCIPAL (HERO + DESTINOS) ================= */
+/* HERO */
+.hero-main {
+    height: 100vh;
+    position: relative;
+    /* antes estava sticky sem necessidade */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.ds-logo-png {
+    width: 1000px;
+    max-width: 90vw;
+    display: block;
+    opacity: 1;
+    filter: none;
+}
+
+/* DESTINOS */
+.destinations {
+    padding: 100px 5%;
+    text-align: center;
+}
+
+.section-title1 {
+    letter-spacing: 6px;
+    margin-bottom: 20px;
+    color: #111;
+    font-weight: 400;
+}
+
+.section-title2 {
+    letter-spacing: 6px;
+    margin-top: 50px;
+    font-weight: 400;
+    margin-bottom: -20px;
+    color: #dbd7d7;
+    
+}
+
+.bg-sections h2 {
+    position: absolute;      /* permite posicionamento livre */
+    top: 20%;                /* 50% do topo da seção */
+    left: 70%;               /* 50% da largura */
+    transform: translate(-50%, -50%); /* centraliza exatamente */
+    letter-spacing: 7px;
+    font-weight: 400;
+    color: #1f1e1e;
+    text-align: right;
+    font-size: 45px;
+    width: 650px;      /* centraliza o texto em múltiplas linhas */
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 70px;
+    flex-wrap: wrap;
+}
+
+.card {
+    width: 350px;
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    background: #111;
+    transition: 0.4s ease;
+    opacity: 0;              /* começa invisível */
+    filter: blur(15px);      /* começa borrado */
+    transform: translateY(50px); /* começa levemente deslocado para baixo */
+    transition: none;        /* o GSAP vai controlar a animação */
+}
+
+.card img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+}
+
+.card-content {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 40px;
+    background: linear-gradient(to top, rgb(0, 0, 0), transparent);
+}
+
+.card h3 {
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.card p {
+    margin-bottom: 10px;
+    font-weight: 100;
+    letter-spacing: 10px;
+}
+
+.card button {
+    margin-top: 20px;
+    margin-bottom: 10px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    background: #caa46b;
+    color: #201e1e;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-12px) scale(1.02);
+}
+
+/* ===== RAIN EFFECT ===== */
+#rain-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none; /* não atrapalha cliques */
+    z-index: 5; /* abaixo do preload (10) e acima do fundo */
+    opacity: 0; /* começa invisível */
+}
+
+/* ================= BG SECTIONS (SOBREVIVA + PATROCINADORES + RELATOS) ================= */
+.bg-sections {
+    background: url('images/bg-sections.png') center/cover no-repeat;
+    position: relative;
+    padding-top: 100vh;
+    margin-top: -30px;
+}
+
+.destinations::after {
+    content: "";
+    position: absolute;
+    bottom: 0; /* fica no FINAL da seção */
+    left: 0;
+    width: 100%;
+    height:200px;
+    background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.9));
+    pointer-events: none;
+    z-index: 2;
+}
+
+
+.bg-sections::before {
+    content: "";
+    position: absolute;
+    top: -0.52px;
+    left: 0;
+    width: 100%;
+    height: 300px;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* SOBREVIVA */
+.survival {
+    text-align: center;
+    position: relative;
+    padding: 80px 0 40px;
+}
+
+.survival-character {
+    max-width: 600px;
+    width: 90%;
+    margin-bottom: 30px;
+}
+
+/* PATROCINADORES */
+.sponsors {
+    text-align: center;
+    padding: 80px 5%;
+}
+
+.sponsor-logos {
+    display: flex;
+    justify-content: center;
+    gap: 150px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+.sponsor-logos img {
+    height: 150px;
+    width: 150px;
+    object-fit: contain;
+    opacity: 1;
+    filter: brightness(0) invert(1);
+    transition: 0.3s;
+    
+}
+
+/* RELATOS */
+/* Container geral */
+.testimonials {
+    
+    padding: 80px 1% 80px;
+    display: flex;
+    flex-direction: column;
+}
+
+.testimonials .section-title2 {
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+/* Container dos cards */
+.testimonial-cards {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-direction: row;
+    
+}
+
+/* Card individual */
+.testimonial {
+    width: 400px;
+    height: 200px;
+    flex-shrink: 0;
+    background: rgba(53, 53, 58, 0.219);
+    backdrop-filter: blur(6px);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Linha superior: foto + nome/estrelas */
+.testimonial-top {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Foto do participante */
+.testimonial-top img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* Nome + estrelas */
+.testimonial-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.testimonial-info h4 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.stars {
+    color: gold;
+    margin-top: 4px;
+}
+
+/* Comentário abaixo da linha superior */
+.testimonial-comment {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.3;
+}
+
+/* ================= FOOTER ================= */
+.footer {
+    position: relative;
+    background: url('images/footer-bg.jpeg') center/cover no-repeat;
+    height: 100vh;
+    /* altura total da tela */
+    text-align: right;
+    overflow: hidden;
+}
+
+.footer-content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    /* começa do topo */
+    align-items: flex-end;
+    /* conteúdo à direita */
+    padding-top: 50px;
+    /* distancia do topo */
+    padding-right: 50px;
+    /* distancia da borda direita */
+    text-align: right;
+}
+
+.footer-content h2 {
+    margin: 50px 40px 150px 0;
+    /* margem inferior para separar do bloco de colunas */
+    font-weight: 400;
+    letter-spacing: 6px;
+    font-size: 50px;
+    color: #111;
+    text-align: center;
+}
+
+.footer-columns {
+    display: flex;
+    gap: 120px;
+    position: absolute;
+    margin: 200px 100px;
+}
+
+.footer h4 {
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+    color: #111;
+}
+
+.footer p {
+    opacity: 0.8;
+    margin: 6px 0;
+    color: #111;
+}
+
+.footer-marquee {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(180deg, #2a2a2a, #1a1a1a);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  z-index: 3;
+}
+
+.marquee-track {
+  display: inline-block;
+  white-space: nowrap;
+  padding: 15px 0;
+  font-size: 14px;
+  letter-spacing: 4px;
+  color: #e0e0e0;
+  animation: marquee 20s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
